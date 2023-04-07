@@ -4,11 +4,14 @@ const ObjectID = require('mongodb').ObjectID
 const User = require('./User')
 const sanitizeHTML = require('sanitize-html')
 
-let Post = function(data, userid, requestedPostId) {
+
+
+let Post = function(data, userid, requestedPostId, username) {
   this.data = data
   this.errors = []
   this.userid = userid
   this.requestedPostId = requestedPostId
+  this.username= username
 }
 
 Post.prototype.cleanUp = function() {
@@ -20,7 +23,8 @@ Post.prototype.cleanUp = function() {
     title: sanitizeHTML(this.data.title.trim(), {allowedTags: [], allowedAttributes: {}}),
     body: sanitizeHTML(this.data.body.trim(), {allowedTags: [], allowedAttributes: {}}),
     createdDate: new Date(),
-    author: ObjectID(this.userid)
+    author: ObjectID(this.userid),
+    username: this.username
   }
 }
 

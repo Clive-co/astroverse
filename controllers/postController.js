@@ -5,7 +5,7 @@ exports.viewCreateScreen = function(req, res) {
 }
 
 exports.create = function(req, res) {
-  let post = new Post(req.body, req.session.user._id)
+  let post = new Post(req.body, req.session.user._id, req.params.username)
   post.create().then(function(newId) {
     req.flash("success", "New post successfully created.")
     req.session.save(() => res.redirect(`/post/${newId}`))
